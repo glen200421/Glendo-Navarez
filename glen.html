@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Programmer Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    section {
+      padding: 80px 10%;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 20px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .hero img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #38bdf8;
+      object-fit: cover;
+      margin-bottom: 20px;
+      animation: popIn 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #38bdf8;
+      animation: slideDown 1s ease forwards;
+    }
+
+    .hero h2 {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      animation: fadeUp 2s ease;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      max-width: 600px;
+      animation: fadeUp 2.5s ease;
+    }
+
+    .social-icons {
+      margin-top: 25px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .social-icons a {
+      font-size: 1.5rem;
+      color: #f8fafc;
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      transform: translateY(-5px);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      0% { transform: translateY(-50px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      0% { transform: translateY(50px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      animation: fadeIn 2s ease;
+    }
+
+    
+    #about-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #e2e8f0;
+      white-space: pre-line;
+      border-right: 2px solid #38bdf8;
+      padding-right: 5px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { border-color: #38bdf8; }
+      51%, 100% { border-color: transparent; }
+    }
+
+    .skills .skill {
+      margin-bottom: 20px;
+    }
+
+    .skill-bar {
+      background: #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 20px;
+    }
+
+    .skill-bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+      width: 0;
+      animation: loadBar 2s forwards;
+    }
+
+    @keyframes loadBar {
+      from { width: 0; }
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      transition: 0.3s;
+      transform: translateY(0);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      background: #334155;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    form input, form textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    form button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #0ea5e9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e293b;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 880px) {
+      .about {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .socials img {
+      width: 40px;
+      height: 40px;
+      margin: 0 10px;
+      transition: transform 0.3s;
+    }
+
+    .socials img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">MyPortfolio</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero" class="hero">
+  <img src="lindo.jfif" alt="Profile Picture">
+  <h1>Glendo Navarez</h1>
+  <h2>Frontend | Backend Developer</h2>
+ 
+  <p id="hero-text"></p>
+  <div class="social-icons">
+    <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-github"></i>
+    </a>
+    <a href="https://www.instagram.com/whois.glen3?igsh=MXA5bmVydmc2cTNqcw==" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/share/1CTXociMX5/" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-facebook"></i>
+    </a>
+    <a href="mailto:glendonavarez@gmail.com">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+</section>
+
+
+  <section id="about" class="about">
+    <img src="5.jfif" alt="My Photo">
+    <div>
+      <h2>About Me</h2>
+      <p id="about-text"></p>
+    </div>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>My Skills</h2>
+    <div class="skill">
+      <p>HTML & CSS</p>
+      <div class="skill-bar"><span style="width: 90%"></span></div>
+    </div>
+    <div class="skill">
+      <p>JavaScript</p>
+      <div class="skill-bar"><span style="width: 80%"></span></div>
+    </div>
+    <div class="skill">
+      <p>Python</p>
+      <div class="skill-bar"><span style="width: 75%"></span></div>
+    </div>
+    <div class="skill">
+      <p>Java</p>
+      <div class="skill-bar"><span style="width: 70%"></span></div>
+    </div>
+  </section>
+
+  <section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+<div class="project-card">
+  <a href="sample.html" style="text-decoration: none; color: inherit; display: block;">
+    <img src="9.jpg" alt="portfolio" style="width:80%; border-radius:15px; margin-bottom: 20px;">
+    <h3>Portfolio</h3>
+    <p>A responsive portfolio website showcasing skills and projects.</p>
+  </a>
+</div>
+
+    
+    <a href="api.html" class="project-card" style="text-decoration: none; color: inherit;">
+     
+      <img src="10.jpg" alt="API Project Preview" style="width:105%; border-radius:20px; margin: bottom 100px;;">
+      
+      <h3>API Integration</h3>
+      <p>Dynamic website with animations and API integration.</p>
+    </a>
+
+
+    
+    <div class="project-card" style="padding:20px; border-radius:12px; background:rgba(255,255,255,0.1); margin-bottom:20px;">
+        <img src="7.webp" alt="Live AI Chatbot Preview" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px; margin-bottom:10px;">
+      <h3>Live AI Chatbot System</h3>
+      <p>A real-time chatbot system with responsive UI.</p>
+
+      
+      <div style="max-width:450px; margin:auto; background:#fff; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.2); padding:15px;">
+        <h4 style="text-align:center;">AI Chatbot</h4>
+        <div id="chatWindow" style="height:300px; overflow-y:auto; border:1px solid #ccc; padding:10px; border-radius:8px; background:#f9f9f9; margin-bottom:10px;"></div>
+        <input id="userInput" type="text" placeholder="Type a message..." style="width:68%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+        <button id="sendBtn" style="width:30%; padding:8px; border:none; border-radius:6px; background:#4facfe; color:#fff; font-weight:bold; cursor:pointer;">Send</button>
+        <button id="clearBtn" style="width:100%; margin-top:8px; padding:8px; border:none; border-radius:6px; background:#ff4d4d; color:#fff; font-weight:bold; cursor:pointer;">Clear Chat</button>
+      </div>
+
+      <script>
+        const chatWindow = document.getElementById('chatWindow');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        
+        const AI_ENDPOINT = "https://eoa5v18o0tuy04f.m.pipedream.net";
+
+        async function getAIReply(message){
+          try {
+            const res = await fetch(AI_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message })
+            });
+            const data = await res.json();
+            return data.reply || "Sorry, the AI didn't respond.";
+          } catch(e) {
+            return "Sorry, could not reach AI server.";
+          }
+        }
+
+        function addMessage(sender, text){
+          const time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+          const msgDiv = document.createElement('div');
+          msgDiv.style.marginBottom = '8px';
+          msgDiv.style.display = 'flex';
+          msgDiv.style.justifyContent = sender==='user'?'flex-end':'flex-start';
+          msgDiv.innerHTML = `<div style="background:${sender==='user'?'#4facfe':'#eee'}; color:${sender==='user'?'#fff':'#000'}; padding:8px 12px; border-radius:12px; max-width:75%; animation:fadeIn 0.3s;">
+                                <strong>${sender==='user'?'You':'Bot'}</strong><br>${text}<br><small style="font-size:10px;">${time}</small>
+                              </div>`;
+          chatWindow.appendChild(msgDiv);
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        async function sendMessage(){
+          const msg = userInput.value.trim();
+          if(!msg) return;
+          addMessage('user', msg);
+          userInput.value = '';
+
+          const typingDiv = document.createElement('div');
+          typingDiv.style.marginBottom = '8px';
+          typingDiv.style.display = 'flex';
+          typingDiv.style.justifyContent = 'flex-start';
+          typingDiv.innerHTML = `<div style="background:#eee; color:#000; padding:8px 12px; border-radius:12px; max-width:75%;"><strong>Bot</strong><br>Typing...</div>`;
+          chatWindow.appendChild(typingDiv);
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+
+          const aiReply = await getAIReply(msg);
+          chatWindow.removeChild(typingDiv);
+          addMessage('bot', aiReply);
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', e=>{
+          if(e.key==='Enter') sendMessage();
+        });
+
+        clearBtn.addEventListener('click', ()=>{
+          chatWindow.innerHTML = '';
+        });
+      </script>
+
+      <style>
+        @keyframes fadeIn {from{opacity:0} to{opacity:1}}
+      </style>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form action="https://formspree.io/f/xrbawnjv" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<script>
+  const form = document.getElementById('contactForm');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+
+   
+    const mailtoLink = `mailto:glendonavarez@gmail.com?subject=New%20Message%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+
+   
+    window.location.href = mailtoLink;
+  });
+</script>
+
+ 
+
+ <script>
+ 
+  const aboutText = `I'm a passionate programmer who enjoys solving problems with code.  
+  Skilled in front-end and back-end development, I continuously learn new technologies  
+  to improve my craft and deliver the best solutions.`;
+
+  let i = 0;
+  function typeEffect() {
+    if (i < aboutText.length) {
+      document.getElementById("about-text").innerHTML += aboutText.charAt(i);
+      i++;
+      setTimeout(typeEffect, 40);
+    }
+  }
+
+
+  const heroText = `I specialize in both frontend and backend development, creating modern web apps with 
+  responsive designs, efficient databases, and smooth functionality for seamless user experiences.`;
+
+  let j = 0;
+  function heroTypeEffect() {
+    if (j < heroText.length) {
+      document.getElementById("hero-text").innerHTML += heroText.charAt(j);
+      j++;
+      setTimeout(heroTypeEffect, 40);
+    }
+  }
+
+  
+  window.onload = function() {
+    typeEffect();
+    heroTypeEffect();
+  }
+</script>
